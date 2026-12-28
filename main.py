@@ -27,6 +27,14 @@ def check(line):
     assert line.count(".") == 1, "exactly one sentence, no stapled extras"
     assert "!" not in line and "?" not in line, "no second sentence hiding"
     assert "  " not in line, "single spaces, so the byte count stays lean"
+    # Guard the scoring details, not just the form: the exact snooze
+    # cadence, the insult, and the appliance the laugh lands on. A
+    # future edit that drops any of them should fail here, loudly,
+    # instead of quietly shipping a blander sentence.
+    for slap in ("6:09", "6:18", "6:27"):
+        assert slap in line, "keep the nine-minute slap cadence"
+    assert "unreliable" in line, "keep the insult that justifies it"
+    assert line.endswith("to the microwave."), "land on the microwave"
 
 
 def main():
